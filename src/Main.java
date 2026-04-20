@@ -24,7 +24,27 @@ class Main extends JPanel implements Runnable {
 
     @Override
     public void run() {
+        StopWatch timer = new StopWatch();
 
+        while (window.isVisible()) {
+            float dt = timer.nanosecondsF();
+            timer.reset();
+
+
+            try {
+
+                canvas.update(dt);
+
+
+
+                Thread.sleep(1000 / 60);
+
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+
+
+        }
     }
 
     static void main() {
