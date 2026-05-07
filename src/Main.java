@@ -10,7 +10,7 @@ class Main extends JPanel implements Runnable {
         window = new JFrame("Ticket To Ride");
         canvas = new GameCanvas();
 
-        window.setSize(800, 600);
+        window.setSize(800, 800);
 
         window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 
@@ -25,6 +25,9 @@ class Main extends JPanel implements Runnable {
     @Override
     public void run() {
         StopWatch timer = new StopWatch();
+
+        canvas.add(new SimpleImageObject(100, 0, 600, 780, "resources/ticket_to_ride_map.png"));
+        canvas.add(new MouseDisplay(20, 20));
 
         while (window.isVisible()) {
             float dt = timer.nanosecondsF();
