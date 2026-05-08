@@ -3,7 +3,6 @@ import java.awt.event.KeyListener;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 import java.util.ArrayList;
-import java.util.HashMap;
 
 public class GameCanvas extends Canvas {
     ArrayList<GameObject> objects = new ArrayList<>();
@@ -21,6 +20,8 @@ public class GameCanvas extends Canvas {
             {
                 { { 470.0f, 142.0f }, { 483.0f, 102.0f } },
                 { { 484.0f, 84.0f }, { 492.0f, 43.0f } },
+            },
+            {
                 { { 498.0f, 541.0f }, { 545.0f, 541.0f } },
             }
     };
@@ -79,38 +80,31 @@ public class GameCanvas extends Canvas {
 
 
     @Override
+    public void update(Graphics g) {
+        // Skip AWT's default background clear so we don't get a white flash each frame.
+        paint(g);
+    }
+
+    @Override
     public void paint(Graphics g) {
         Graphics2D g2d = (Graphics2D) g;
-
-        HashMap<HashMap<Integer, HashMap<Integer, Integer>>, HashMap<HashMap<Integer, Integer>, HashMap<Integer, Integer>>> the_hash = new HashMap<>();
-
-        the_hash.put(new HashMap<>(), new HashMap<>());
-
-        for (GameObject o: objects) {
+        g2d.setColor(Color.BLACK);
+        g2d.fillRect(0, 0, getWidth(), getHeight());
+        for (GameObject o : objects) {
             o.paint(g2d);
         }
     }
 
     public void update(float dt) {
-
-        for (GameObject o: objects) {
+        for (GameObject o : objects) {
             o.update(dt);
         }
-
-        this.repaint();
     }
 
     public void remove(GameObject o) {
-
-        //find 'o'
-        //swap remove it with the back
         for (int i = 0; i < objects.size(); i++) {
             if (objects.get(i) == o) {
-                var last = objects.getLast();
-                objects.set(i, last);
-                objects.removeLast();
-
-
+                objects.remove(i);
 
                 if (o instanceof MouseMotionListener ml) {
                     this.removeMouseMotionListener(ml);
@@ -121,13 +115,9 @@ public class GameCanvas extends Canvas {
                 if (o instanceof KeyListener kl) {
                     this.removeKeyListener(kl);
                 }
-
-
                 break;
             }
         }
-
-
     }
 
     public void add(GameObject o) {
